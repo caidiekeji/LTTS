@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-tts"
+version = "0.1.0"
+description = "Bilingual FastSpeech2 and HiFi-GAN streaming TTS"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "PyYAML>=6.0",
+  "cn2an>=0.5",
+  # ARPAbet lexicon for English G2P.  Used instead of g2p_en because g2p_en's
+  # NLTK perceptron taggers are only distributable via nltk.download, and the
+  # lexical content itself ships in this package.
+  "cmudict>=1.0",
+  "inflect>=7.0",
+  "langdetect>=1.0.9",
+  "pypinyin>=0.50",
+  "librosa>=0.11",
+  "soundfile>=0.13",
+  "scipy>=1.14",
+  "torch>=2.6",
+  "tensorboard>=2.16",
+]
+
+[project.optional-dependencies]
+# Imported by my_tts.service; kept optional so training-only installs stay small.
+service = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "websockets>=12.0"]
+# Real-time playback in my_tts.client.  Imported lazily, so training and the
+# file/benchmark sinks work without it.
+client = ["sounddevice>=0.4.6", "websockets>=12.0"]
+# ONNX export and its numeric verification against PyTorch.
+onnx = ["onnx>=1.16", "onnxruntime>=1.18"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["my_tts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

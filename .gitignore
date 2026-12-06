@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+.mfa_env/
+ENV/
+
+# --- Test / type-check caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Training artifacts (large, regenerable) ---
+checkpoints/
+runs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+data_work/
+
+# --- Local corpora and alignment working directories ---
+# Audio corpora are not source code; keep only their READMEs.
+tts_samples/dataset_v3/
+tts_samples/dataset_en_v1/
+tts_samples/corpus_export/
+align_en/
+zh_align_work/
+zh_full/
+zh_train.log
+zh_train2.log

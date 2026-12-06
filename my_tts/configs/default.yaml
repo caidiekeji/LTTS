@@ -1,0 +1,22 @@
+# Runtime defaults only. Model architecture and checkpoint paths are added
+# with their respective implementations; no checkpoint is assumed to exist.
+audio:
+  sample_rate: 22050
+  n_mels: 80
+  n_fft: 1024
+  win_length: 1024
+  hop_length: 256
+  fmin: 0.0
+  fmax: 8000.0
+  f0_min: 65.0
+  f0_max: 800.0
+  log_floor: 0.00001
+
+streaming:
+  # Twenty 256-sample frames correspond to about 232 ms of audio at 22.05 kHz.
+  # Actual first-packet latency also includes frontend/model/transport time.
+  chunk_frames: 20
+  overlap_frames: 4
+  queue_maxsize: 4
+  prebuffer_chunks: 2
+  session_timeout_seconds: 60.0
